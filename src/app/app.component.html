@@ -1,0 +1,35 @@
+<div class="todo-container">
+  <h1>{{ title }}</h1>
+  
+  <div class="todo-stats">
+    <p>{{ completedCount }} of {{ totalCount }} tasks completed</p>
+  </div>
+
+  <div class="add-todo">
+    <textarea 
+      [(ngModel)]="newTodoText" 
+      placeholder="Add a new todo..." 
+      (keyup.enter)="addTodo()"
+      class="todo-input"
+      rows="3"></textarea>
+    <button (click)="addTodo()" class="add-btn">Add Todo</button>
+  </div>
+
+  <div class="todo-list">
+    <div *ngFor="let todo of todos" class="todo-item" [class.completed]="todo.completed">
+      <input 
+        type="checkbox" 
+        [checked]="todo.completed" 
+        (change)="toggleTodo(todo)"
+        class="todo-checkbox">
+      <span class="todo-text">{{ todo.text }}</span>
+      <button (click)="deleteTodo(todo.id)" class="delete-btn">Delete</button>
+    </div>
+  </div>
+
+  <div *ngIf="todos.length === 0" class="empty-state">
+    <p>No todos yet. Add one above!</p>
+  </div>
+</div>
+
+<router-outlet />
